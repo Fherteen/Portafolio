@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Paleta Dark Tech */
+  --color-bg: #09090b;
+  --color-surface: #0f0f16;
+  --color-line: #1f1f2e;
+  --color-ink: #ededf2;
+  --color-muted: #9494a8;
+  --color-primary: #8b5cf6;
+  --color-primary-strong: #7c3aed;
+  --color-accent: #10b981;
+  --color-accent-bright: #22c55e;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  /* Compensa el Navbar fijo al saltar a un ancla. */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Tarjeta base: borde sutil + brillo morado suave al pasar el cursor. */
+  .card {
+    border: 1px solid rgb(39 39 42 / 0.8); /* zinc-800/80 */
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .card-hover:hover {
+    border-color: rgb(139 92 246 / 0.55);
+    box-shadow:
+      0 0 0 1px rgb(139 92 246 / 0.12),
+      0 12px 40px -16px rgb(139 92 246 / 0.45);
+  }
+
+  /* Rejilla técnica que se desvanece hacia los bordes. */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgb(63 63 90 / 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(63 63 90 / 0.28) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, black 20%, transparent 100%);
+  }
+
+  /* Degradado radial morado muy tenue. */
+  .violet-glow {
+    background-image:
+      radial-gradient(ellipse 60% 55% at 50% 0%, rgb(124 58 237 / 0.22), transparent 70%),
+      radial-gradient(ellipse 35% 30% at 85% 20%, rgb(16 185 129 / 0.06), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
